@@ -1,5 +1,19 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
-  "rangeStrategy": "pin"
+  "extends": [
+    "config:recommended"
+  ],
+  "rangeStrategy": "pin",
+  "packageRules": [
+    {
+      "description": "requires-python must stay a range; pinning it to an exact version breaks uv sync",
+      "matchManagers": [
+        "pep621"
+      ],
+      "matchDepNames": [
+        "python"
+      ],
+      "enabled": false
+    }
+  ]
 }
