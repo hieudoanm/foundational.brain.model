@@ -53,7 +53,7 @@ class UniversalBrainAdapter:
 
     def _ensure(self):
         if self._model is None:
-            from inference.api import load_model
+            from foundational_brain.inference.api import load_model
             self._model = load_model(self.checkpoint, device=self.device)
         return self._model
 

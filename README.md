@@ -7,14 +7,20 @@ embeddings. CPU and GPU. No training dependencies.
 Training code lives in the companion repo
 [`foundational.brain.training`](https://github.com/hieudoanm/foundational.brain.training).
 
+## Layout
+
+- `packages/python/` — the inference package (`inference`, `models`,
+  `tokenizers`, `adapters`) + tests; uv project
+
 ## Install
 ```bash
+cd packages/python
 uv sync   # or: pip install torch numpy zarr
 ```
 
 ## Usage
 ```python
-from inference.api import load_model
+from foundational_brain import load_model
 
 model = load_model("checkpoints/opm-xtiny.pt",
                    recording_meta=meta_json)
@@ -33,5 +39,5 @@ Embeddings are distributed representations — NOT interpretable brain
 maps. See `docs/MODEL_CARD.md` in the training repo.
 
 ## Status
-v0.1.0 scaffold — no release checkpoint published yet; API and
+v0.0.1 scaffold — no release checkpoint published yet; API and
 tests are ready (see `tests/`).

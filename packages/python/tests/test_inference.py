@@ -9,13 +9,13 @@ import numpy as np
 import pytest
 import torch
 
-from inference.checkpoints import (
+from foundational_brain.inference.checkpoints import (
     REQUIRED_FIELDS, build_metadata, save_release_checkpoint,
     validate_metadata)
-from inference.api import OPMModel, load_model, load_processor
-from models.foundation_model import FoundationModel
-from tokenizers.opm_meg import OPMMegTokenizer, build_vocab
-from adapters.universal_brain import UniversalBrainAdapter
+from foundational_brain.inference.api import OPMModel, load_model, load_processor
+from foundational_brain.models.foundation_model import FoundationModel
+from foundational_brain.tokenizers.opm_meg import OPMMegTokenizer, build_vocab
+from foundational_brain.adapters.universal_brain import UniversalBrainAdapter
 
 
 def _tiny_model(tmp_path):
@@ -80,7 +80,7 @@ def _sample(C=4, T=200):
 def test_encode_batch_outputs(tmp_path):
     model, tok = _tiny_model(tmp_path)
     # save via models.checkpoints format (no release metadata needed for API)
-    from models.checkpoints import save_checkpoint
+    from foundational_brain.models.checkpoints import save_checkpoint
     ckpt = tmp_path / "m.pt"
     save_checkpoint(model, str(ckpt))
     # tokenizer_config won't exist -> vocabs default; rebuild matching tok

@@ -6,3 +6,12 @@ __pycache__/
 dist/
 checkpoints/
 *.pt
+.pytest_cache/
+
+# node / pnpm workspace
+node_modules/
+.turbo/
+*.tsbuildinfo
+out/
+.next/
+coverage/

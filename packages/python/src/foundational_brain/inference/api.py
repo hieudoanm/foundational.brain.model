@@ -23,12 +23,12 @@ from pathlib import Path
 import torch
 import torch.nn as nn
 
-from models.foundation_model import FoundationModel
-from models.checkpoints import load_checkpoint
-from tokenizers.masking import collate
-from tokenizers.opm_meg import (
+from foundational_brain.models.foundation_model import FoundationModel
+from foundational_brain.models.checkpoints import load_checkpoint
+from foundational_brain.tokenizers.masking import collate
+from foundational_brain.tokenizers.opm_meg import (
     OPMMegTokenizer, build_vocab, sample_from_meta, encode_sample)
-from inference.process import iter_windows, load_run
+from foundational_brain.inference.process import iter_windows, load_run
 
 
 @dataclass

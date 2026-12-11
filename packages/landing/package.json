@@ -1,0 +1,35 @@
+{
+  "name": "@fbm/landing",
+  "version": "0.0.1",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "dev": "next dev",
+    "prebuild": "rimraf .next out",
+    "build": "next build",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --cache --check .",
+    "test": "echo \"no tests yet\" && exit 0"
+  },
+  "dependencies": {
+    "daisyui": "5.8.3",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.5",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.0.3",
+    "eslint": "10.16.0",
+    "eslint-config-next": "16.5.1",
+    "rimraf": "6.1.4",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3"
+  },
+  "description": "foundational.brain.model \u2014 static site for the OPM-MEG foundation model",
+  "license": "MIT"
+}

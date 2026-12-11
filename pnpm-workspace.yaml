@@ -1,0 +1,6 @@
+packages:
+  - 'packages/**'
+  - '!packages/landing/out/**'
+  - '!packages/landing/.next/**'
+
+minimumReleaseAge: 0

@@ -55,7 +55,7 @@ def validate_metadata(meta: dict) -> list[str]:
 def save_release_checkpoint(model, tokenizer, path, metadata: dict) -> Path:
     """Save model+tokenizer+metadata in one .pt for distribution."""
     import torch
-    from models.checkpoints import save_checkpoint  # reuse state-dict format
+    from foundational_brain.models.checkpoints import save_checkpoint  # reuse state-dict format
     missing = validate_metadata(metadata)
     if missing:
         raise ValueError(f"checkpoint metadata incomplete: {missing}")

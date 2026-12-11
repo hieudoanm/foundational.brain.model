@@ -1,0 +1,78 @@
+name: CI
+
+# Every push: test + build the package sdist (.tar.gz) and refresh the
+# rolling `latest` GitHub Release. Versioned tags (v*) additionally get
+# their own release. workflow_dispatch refreshes `latest` only.
+
+on:
+    push:
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+jobs:
+    test:
+        name: Test
+        runs-on: ubuntu-latest
+        defaults:
+            run:
+                working-directory: packages/python
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7.0.1
+
+            - name: Install uv
+              uses: astral-sh/setup-uv@v10.4.2
+              with:
+                  enable-cache: true
+
+            - name: Sync dependencies
+              run: uv sync
+
+            - name: Test (pytest)
+              run: uv run pytest -q
+
+            - name: Build sdist
+              run: uv build --sdist
+
+            - name: Upload sdist artifact
+              uses: actions/upload-artifact@v7.0.2
+              with:
+                  name: foundational-brain-model-sdist
+                  path: packages/python/dist/*.tar.gz
+                  retention-days: 7
+
+    release:
+        name: Release
+        needs: test
+        runs-on: ubuntu-latest
+        defaults:
+            run:
+                working-directory: packages/python
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7.0.1
+
+            - name: Install uv
+              uses: astral-sh/setup-uv@v10.4.2
+
+            - name: Build sdist
+              run: uv build --sdist
+
+            - name: Create versioned release (tags only)
+              if: startsWith(github.ref, 'refs/tags/v')
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: |
+                  gh release create "${{ github.ref_name }}" dist/*.tar.gz \
+                    --verify-tag --generate-notes
+
+            - name: Refresh latest release
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: |
+                  gh release delete latest --cleanup-tag --yes 2>/dev/null || true
+                  gh release create latest dist/*.tar.gz \
+                    --latest --title "latest" \
+                    --notes "Rolling release — newest build on every push. Versioned tags (v*) get their own release."

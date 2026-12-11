@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+
+@plugin 'daisyui' {
+  themes:
+    fbm-light --default,
+    fbm-dark;
+}
+
+/* Editorial paper theme — mirrors the aidemos.atmeta.com/universal-brain
+   story-page styling: white page, near-black ink, hairline rules, one blue. */
+@plugin 'daisyui/theme' {
+  name: 'fbm-light';
+  default: true;
+  prefersdark: false;
+  color-scheme: 'light';
+  --color-base-100: oklch(99% 0.002 90);
+  --color-base-200: oklch(97% 0.003 90);
+  --color-base-300: oklch(92% 0.004 90);
+  --color-base-content: oklch(20% 0.01 260);
+  --color-primary: oklch(55% 0.19 258);
+  --color-primary-content: oklch(98% 0.005 258);
+  --color-secondary: oklch(60% 0.08 220);
+  --color-secondary-content: oklch(98% 0.005 220);
+  --color-accent: oklch(60% 0.1 200);
+  --color-accent-content: oklch(98% 0.005 200);
+  --color-neutral: oklch(28% 0.01 260);
+  --color-neutral-content: oklch(95% 0.005 260);
+  --color-info: oklch(55% 0.12 240);
+  --color-info-content: oklch(98% 0.005 240);
+  --color-success: oklch(52% 0.12 160);
+  --color-success-content: oklch(98% 0.005 160);
+  --color-warning: oklch(65% 0.13 80);
+  --color-warning-content: oklch(25% 0.03 80);
+  --color-error: oklch(55% 0.19 25);
+  --color-error-content: oklch(98% 0.005 25);
+  --color-red: oklch(55% 0.19 25);
+  --color-orange: oklch(62% 0.13 55);
+  --color-yellow: oklch(65% 0.13 80);
+  --color-green: oklch(52% 0.12 160);
+  --color-blue: oklch(55% 0.19 258);
+  --color-purple: oklch(52% 0.14 300);
+  --radius-selector: 0.375rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'fbm-dark';
+  default: false;
+  prefersdark: true;
+  color-scheme: 'dark';
+  --color-base-100: oklch(17% 0.008 260);
+  --color-base-200: oklch(21% 0.008 260);
+  --color-base-300: oklch(26% 0.01 260);
+  --color-base-content: oklch(88% 0.01 260);
+  --color-primary: oklch(66% 0.17 258);
+  --color-primary-content: oklch(15% 0.02 258);
+  --color-secondary: oklch(66% 0.08 220);
+  --color-secondary-content: oklch(15% 0.01 220);
+  --color-accent: oklch(66% 0.09 200);
+  --color-accent-content: oklch(15% 0.01 200);
+  --color-neutral: oklch(30% 0.01 260);
+  --color-neutral-content: oklch(88% 0.01 260);
+  --color-info: oklch(66% 0.1 240);
+  --color-info-content: oklch(15% 0.01 240);
+  --color-success: oklch(66% 0.12 160);
+  --color-success-content: oklch(15% 0.01 160);
+  --color-warning: oklch(74% 0.12 80);
+  --color-warning-content: oklch(20% 0.03 80);
+  --color-error: oklch(62% 0.18 25);
+  --color-error-content: oklch(15% 0.01 25);
+  --color-red: oklch(62% 0.18 25);
+  --color-orange: oklch(70% 0.12 55);
+  --color-yellow: oklch(74% 0.12 80);
+  --color-green: oklch(66% 0.12 160);
+  --color-blue: oklch(66% 0.17 258);
+  --color-purple: oklch(66% 0.13 300);
+  --radius-selector: 0.375rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+/* Section-number eyebrow — the "01 Goal" motif from the reference page. */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--color-base-content) 55%, transparent);
+}
+
+/* Code block — flat, hairline border, no chrome. */
+.codeblock {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  background: var(--color-base-200);
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  white-space: pre;
+}
