@@ -28,7 +28,7 @@
     "eslint-config-next": "16.5.1",
     "rimraf": "6.1.4",
     "tailwindcss": "4.3.5",
-    "typescript": "6.0.3"
+    "typescript": "7.0.2"
   },
   "description": "foundational.brain.model \u2014 static site for the OPM-MEG foundation model",
   "license": "MIT"
